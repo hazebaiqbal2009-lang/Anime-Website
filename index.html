@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anime.merch</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ==========================================================================
+           CRITICAL RESPONSIVE ENGINE (Overrides and Fixes)
+           ========================================================================== */
+        
+        /* Box-sizing normalization to prevent padding calculation blowouts */
+        html {
+            box-sizing: border-box;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            padding: 15px 10px;
+            margin: 0;
+            width: 100%;
+            overflow-x: hidden; /* Hard safety gate against horizontal body scroll */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 5px;
+        }
+
+        /* Header typography responsiveness */
+        header h1 {
+            font-size: clamp(1.6rem, 5vw, 3rem); /* Dynamically scales text based on viewport size */
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        header .description {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            text-align: center;
+            max-width: 700px;
+            margin: 10px auto 20px auto;
+        }
+
+        /* Search bar responsive spacing */
+        .search-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        #searchBar {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px;
+            font-size: 1rem;
+        }
+
+        /* Fully Fluid Auto-Scaling Grid Configuration */
+        .merch-grid {
+            display: grid;
+            /* Uses a 100% calculation base fallback for extremely narrow devices down to 240px */
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
+            gap: 12px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        /* Smooth scaling jumps for Tablet and Desktop viewports */
+        @media (min-width: 480px) {
+            body {
+                padding: 30px 20px;
+            }
+            .merch-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .merch-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 25px;
+            }
+        }
+
+        /* Card asset protection rules */
+        .merch-card {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .merch-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Fluid Multi-column Footer Section */
+        .main-footer {
+            width: 100%;
+            margin-top: 50px;
+            padding: 40px 15px 20px 15px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr; /* Default mobile stack look */
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Dual Column Layout for small screens/tablets */
+        @media (min-width: 576px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Full Desktop Quad Column Grid Layout */
+        @media (min-width: 992px) {
+            .footer-content {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 40px;
+            }
+        }
+
+        /* Flex wrap protection layer for newsletter items */
+        .newsletter-form {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 5px;
+            width: 100%;
+        }
+
+        .newsletter-input {
+            flex: 1 1 180px; /* Allows inputs to break gracefully into independent rows if crowded */
+            min-width: 0; 
+            padding: 10px;
+        }
+
+        .newsletter-btn {
+            flex: 1 1 auto;
+            padding: 10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>welcome to anime.merch ✨</h1>
+            <p class="description">
+                Welcome to our Anime Merch Store, the perfect place for every anime fan! Explore our store and bring your favorite anime world to life! ✨🎌🛍️
+            </p>
+            
+            <div class="search-container">
+                <input type="text" id="searchBar" placeholder="Search for your favorite characters..." onkeyup="filterMerch()">
+            </div>
+        </header>
+
+        <main class="merch-grid" id="merchGrid">
+            <div class="merch-card">
+                <img src="1.jpg" alt="Naruto Keychain">
+                <h3>Naruto Uzumaki</h3>
+                <span class="price">$12.99</span>
+            </div>
+            <div class="merch-card">
+                <img src="2.jpg" alt="Goku Hoodie">
+                <h3>Son Goku</h3>
+                <span class="price">$45.00</span>
+            </div>
+            <div class="merch-card">
+                <img src="3.jpg" alt="Luffy Figure">
+                <h3>Monkey D. Luffy</h3>
+                <span class="price">$29.99</span>
+            </div>
+            <div class="merch-card">
+                <img src="4.jpg" alt="Zoro Poster">
+                <h3>Roronoa Zoro</h3>
+                <span class="price">$15.50</span>
+            </div>
+            <div class="merch-card">
+                <img src="5.jpg" alt="Killua Plushie">
+                <h3>Killua Zoldyck</h3>
+                <span class="price">$22.00</span>
+            </div>
+            <div class="merch-card">
+                <img src="6.jpg" alt="Levi Acrylic Stand">
+                <h3>Levi Ackerman</h3>
+                <span class="price">$14.99</span>
+            </div>
+            <div class="merch-card">
+                <img src="7.jpg" alt="Tanjiro T-Shirt">
+                <h3>Tanjiro Kamado</h3>
+                <span class="price">$24.99</span>
+            </div>
+            <div class="merch-card">
+                <img src="8.jpg" alt="Nezuko Figure">
+                <h3>Nezuko Kamado</h3>
+                <span class="price">$32.00</span>
+            </div>
+            <div class="merch-card">
+                <img src="9.jpg" alt="Deku Notebook">
+                <h3>Izuku Midoriya</h3>
+                <span class="price">$8.99</span>
+            </div>
+            <div class="merch-card">
+                <img src="a.jpg" alt="Bakugo Keychain">
+                <h3>Katsuki Bakugo</h3>
+                <span class="price">$11.50</span>
+            </div>
+            <div class="merch-card">
+                <img src="b.jpg" alt="Todoroki Hoodie">
+                <h3>Shoto Todoroki</h3>
+                <span class="price">$45.00</span>
+            </div>
+            <div class="merch-card">
+                <img src="c.jpg" alt="Gojo Sticker Set">
+                <h3>Satoru Gojo</h3>
+                <span class="price">$6.00</span>
+            </div>
+            <div class="merch-card">
+                <img src="d.jpg" alt="Sukuna Ring">
+                <h3>Ryomen Sukuna</h3>
+                <span class="price">$18.00</span>
+            </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h2>anime.merch ✨</h2>
+                <p>Your ultimate destination for premium quality anime merchandise. Run by fans, for fans. Level up your otaku collection today!</p>
+            </div>
+            <div class="footer-section links">
+                <h3>quick links</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Shop All</a></li>
+                    <li><a href="#">New Drops</a></li>
+                    <li><a href="#">Best Sellers</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+            <div class="footer-section community">
+                <h3>community</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Discord</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Support Hub</a></li>
+                </ul>
+            </div>
+            <div class="footer-section newsletter">
+                <h3>join the squad</h3>
+                <p>Subscribe to get updates on limited-edition anime drop alerts!</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Joined the squad! 🎌');">
+                    <input type="email" class="newsletter-input" placeholder="ENTER YOUR EMAIL" required>
+                    <button type="submit" class="newsletter-btn">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 anime.merch. Made with 🤍 for Otakus everywhere.
+        </div>
+    </footer>
+
+    <script>
+        function filterMerch() {
+            let input = document.getElementById('searchBar').value.toLowerCase();
+            let cards = document.getElementsByClassName('merch-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let characterName = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+                if (characterName.includes(input)) {
+                    cards[i].classList.remove('hidden');
+                    setTimeout(() => { if(!cards[i].classList.contains('hidden')) cards[i].style.display = ""; }, 100);
+                } else {
+                    cards[i].classList.add('hidden');
+                    setTimeout(() => { if(cards[i].classList.contains('hidden')) cards[i].style.display = "none"; }, 300);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
